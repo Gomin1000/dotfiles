@@ -1,0 +1,45 @@
+* {
+    font-family: "Noto Sans", sans-serif;
+    font-size: 13px;
+    border-radius: 0;
+    min-height: 0;
+}
+window#waybar {
+    background: #c0c0c0;
+    color: #000000;
+    border-top: 2px solid #ffffff;
+}
+/* Raised 3D buttons: light top/left edges, dark bottom/right edges */
+#custom-start, #workspaces button, #taskbar button {
+    background: #c0c0c0;
+    color: #000000;
+    padding: 0 8px;
+    margin: 3px 2px;
+    border-top: 2px solid #ffffff;
+    border-left: 2px solid #ffffff;
+    border-bottom: 2px solid #404040;
+    border-right: 2px solid #404040;
+    box-shadow: none;
+}
+#custom-start { font-weight: bold; }
+/* Pressed-in look for the active window / workspace: edges flipped */
+#workspaces button.active, #taskbar button.active {
+    background: #dfdfdf;
+    border-top: 2px solid #404040;
+    border-left: 2px solid #404040;
+    border-bottom: 2px solid #ffffff;
+    border-right: 2px solid #ffffff;
+}
+#workspaces button:hover, #taskbar button:hover {
+    background: #c0c0c0;
+    box-shadow: none;
+}
+/* Sunken boxes on the right, like the Win95 system tray */
+#tray, #pulseaudio, #network, #battery, #clock {
+    padding: 0 8px;
+    margin: 3px 0;
+    border-top: 1px solid #808080;
+    border-left: 1px solid #808080;
+    border-bottom: 1px solid #ffffff;
+    border-right: 1px solid #ffffff;
+}

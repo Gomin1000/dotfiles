@@ -1,0 +1,21 @@
+{
+    "position": "bottom",
+    "height": 30,
+    "modules-left":  ["custom/start", "hyprland/workspaces", "wlr/taskbar"],
+    "modules-right": ["tray", "pulseaudio", "network", "battery", "clock"],
+
+    "custom/start": {
+        "format": "Start",
+        "on-click": "rofi -show drun -show-icons",
+        "tooltip": false
+    },
+    "wlr/taskbar": {
+        "format": "{icon} {title:.20}",
+        "icon-size": 16,
+        "on-click": "activate"
+    },
+    "clock":   { "format": "{:%I:%M %p}", "tooltip-format": "{:%A, %B %d, %Y}" },
+    "battery": { "format": "{capacity}%" },
+    "network": { "format-wifi": "Wi-Fi", "format-disconnected": "offline" },
+    "pulseaudio": { "format": "Vol {volume}%" }
+}

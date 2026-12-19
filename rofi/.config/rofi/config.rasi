@@ -1,0 +1,6 @@
+configuration {
+    font: "Noto Sans 14";
+    show-icons: true;
+    display-drun: "Start";
+}
+@theme "~/.config/rofi/win95.rasi"
