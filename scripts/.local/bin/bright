@@ -1,0 +1,8 @@
+#!/bin/sh
+case "$1" in
+    up)   brightnessctl -q -n2 set 10%+ ;;
+    down) brightnessctl -q -n2 set 10%- ;;
+esac
+pct=$(brightnessctl -m | cut -d, -f4 | tr -d %)
+notify-send -h string:x-dunst-stack-tag:bright -h int:value:"$pct" "Brightness $pct%"
+notify-send -t 3000 -h string:x-dunst-stack-tag:bright -h int:value:"$pct" "Brightness $pct%"
