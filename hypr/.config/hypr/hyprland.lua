@@ -112,6 +112,11 @@ hl.config({
         layout = "dwindle",
     },
 
+    cursor = {
+	no_warps = true,
+},
+
+
     decoration = {
         rounding       = 0,
         rounding_power = 2,
