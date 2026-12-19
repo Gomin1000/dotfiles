@@ -3,7 +3,7 @@ choice=$(printf "Lock\nLog off\nRestart\nShut down" | rofi -dmenu -i -p "Shut Do
 
 case "$choice" in
     "Lock")      pidof hyprlock || hyprlock ;;
-    "Log off")   hyprctl dispatch exit ;;
+    "Log off")   hyprctl dispatch 'hl.dsp.exit()' ;;
     "Restart")   systemctl reboot ;;
     "Shut down") systemctl poweroff ;;
 esac
