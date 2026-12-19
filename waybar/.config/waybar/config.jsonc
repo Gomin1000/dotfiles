@@ -7,7 +7,8 @@
     "custom/start": {
         "format": "Start",
         "on-click": "rofi -show drun -show-icons",
-        "tooltip": false
+        "tooltip": false,
+	"on-click-right": "~/.local/bin/powermenu"
     },
     "wlr/taskbar": {
         "format": "{icon} {title:.20}",

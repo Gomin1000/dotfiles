@@ -1,0 +1,9 @@
+#!/bin/sh
+choice=$(printf "Lock\nLog off\nRestart\nShut down" | rofi -dmenu -i -p "Shut Down")
+
+case "$choice" in
+    "Lock")      pidof hyprlock || hyprlock ;;
+    "Log off")   hyprctl dispatch exit ;;
+    "Restart")   systemctl reboot ;;
+    "Shut down") systemctl poweroff ;;
+esac
