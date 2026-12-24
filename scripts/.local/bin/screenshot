@@ -1,5 +1,11 @@
 #!/bin/sh
-# Drag to select an area -> save to ~/Pictures/Screenshots + copy to clipboard
+
 mkdir -p ~/Pictures/Screenshots
+
 f=~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png
-grim -g "$(slurp)" "$f" && wl-copy < "$f" && notify-send "Screenshot saved" "$f"
+
+case "$1" in
+	area) grim -g "$(slurp)" "$f";;
+	full) grim "$f";;
+	*)    echo "Usage: shot area|full"; exit 1;;
+esac && wl-copy < "$f" && notify-send "Screenshot saved" "$f"
