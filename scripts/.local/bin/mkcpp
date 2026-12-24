@@ -1,0 +1,42 @@
+#!/bin/sh
+
+if [ $# -ne 1 ]; then
+	echo "Usage: mkcpp NAME"
+	exit 1
+fi
+
+dir=~/CLionProjects/"$1"
+
+if [ -e "$dir" ]; then
+	echo "$1 already exists"
+	exit 1
+fi
+
+mkdir -p "$dir"/src && cd "$dir" || exit 1
+
+cat > CMakeLists.txt <<EOF
+cmake_minimum_required(VERSION 3.20)
+project($1 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+add_executable($1 src/main.cpp)
+target_compile_options($1 PRIVATE -Wall -Wextra)
+EOF
+
+cat > src/main.cpp <<'EOF'
+#include <iostream>
+
+int main() {
+    std::cout << "Hello\n";
+}
+EOF
+
+cat > .gitignore <<'EOF'
+build/
+cmake-build-*/
+.idea/
+EOF
+
+git init && echo "Created $dir"
